@@ -115,3 +115,13 @@ The image matches the architecture of the host. To build for x86_64
 on Apple Silicon, pull the amd64 image by its digest and start it with
 `--platform linux/amd64`: the build then runs under Rosetta and takes
 about three times as long.
+
+Since the image of 2026-11-29, `flatpak build-export` refuses every
+icon under Rosetta with "Format not recognized". Its icon validator now
+loads images through glycin, whose sandbox needs seccomp and a limit
+on the address space, and Rosetta supports neither. The build command
+of AI Studio, `dotnet run -- flatpak` in `app/Build`, notices this and
+checks the format and the size of the icons with a fallback instead,
+see `app/Build/Flatpak/build-in-container.sh` there. In a build of your
+own, point `FLATPAK_VALIDATE_ICON` to such a script, or build on a
+native runner, as the workflow does.
