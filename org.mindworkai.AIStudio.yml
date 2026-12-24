@@ -21,6 +21,10 @@ finish-args:
   - --socket=x11
   - --socket=pulseaudio
   - --filesystem=home:ro
+  # The default folder for the files which the AI writes, see WriteFolder.DEFAULT_NAME of AI Studio. Flatpak
+  # creates it before the app starts, also when the documents folder has another name, such as ~/Dokumente.
+  # AI Studio works without this right as well: then, the user has to choose a folder first.
+  - --filesystem=xdg-documents/AI Studio:create
   - --device=dri
   - --share=ipc
   - --share=network
